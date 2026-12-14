@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        padding: 16px 12px;
+        font-family: var(--orca-font-sans, system-ui, sans-serif);
+        font-size: 13px;
+        color: var(--orca-foreground, #ddd);
+        background: var(--orca-background, transparent);
+      }
+      button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--orca-border, #555);
+        border-radius: var(--orca-radius, 6px);
+        background: var(--orca-secondary, #2a2a2a);
+        color: var(--orca-secondary-foreground, #ddd);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        background: var(--orca-accent, #333);
+        color: var(--orca-accent-foreground, #fff);
+      }
+      button:focus-visible {
+        outline: 2px solid var(--orca-ring, #6af);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.6;
+      }
+      img {
+        width: 28px;
+        height: 28px;
+        flex: none;
+      }
+      .label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .workspace {
+        font-weight: 600;
+      }
+      .status {
+        margin: 10px 2px 0;
+        min-height: 1.4em;
+        color: var(--orca-muted-foreground, #999);
+      }
+    </style>
+  </head>
+  <body>
+    <button id="open" type="button" disabled>
+      <img src="../assets/icon.png" alt="" />
+      <span class="label">Open <span class="workspace" id="workspace">workspace</span> in OpenIDEA</span>
+    </button>
+    <p class="status" id="status" role="status"></p>
+    <script>
+      'use strict'
+      var button = document.getElementById('open')
+      var workspaceEl = document.getElementById('workspace')
+      var statusEl = document.getElementById('status')
+
+      function showContext(context) {
+        button.disabled = !context
+        workspaceEl.textContent = context ? context.displayName : 'workspace'
+        if (!context) {
+          statusEl.textContent = 'No workspace is focused.'
+        } else if (statusEl.dataset.kind !== 'result') {
+          statusEl.textContent = ''
+        }
+      }
+
+      orca.on('workspace.changed', function (event) {
+        statusEl.dataset.kind = ''
+        showContext(event.context)
+      })
+
+      button.addEventListener('click', function () {
+        button.disabled = true
+        statusEl.dataset.kind = 'result'
+        statusEl.textContent = 'Opening…'
+        orca.plugin
+          .request('openidea.open', {}, { timeoutMs: 15000 })
+          .then(function (result) {
+            statusEl.textContent = result.opened ? 'Opened in OpenIDEA.' : result.reason
+          })
+          .catch(function (error) {
+            statusEl.textContent = 'Failed: ' + (error.message || error.code)
+          })
+          .then(function () {
+            button.disabled = false
+          })
+      })
+    </script>
+  </body>
+</html>
