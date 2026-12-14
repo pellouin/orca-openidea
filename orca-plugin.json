@@ -4,8 +4,8 @@
   "execution": "trusted-worker",
   "id": "openidea",
   "name": "Open in OpenIDEA",
-  "version": "0.1.0",
-  "description": "Opens the focused workspace in an OpenIDEA window, from the status bar, a sidebar panel or the command palette. Unofficial: not made or endorsed by the OpenIDEA authors.",
+  "version": "0.2.0",
+  "description": "Opens the focused workspace in an OpenIDEA window in one click from the status bar, or with Ctrl+Alt+O (Cmd+Option+O on macOS). Unofficial: not made or endorsed by the OpenIDEA authors.",
   "author": {
     "name": "Maxence Pellouin",
     "url": "https://github.com/pellouin"
@@ -14,27 +14,22 @@
   "license": "MIT",
   "icon": "assets/icon.png",
   "engines": {
-    "orca": ">=1.4.274"
+    "orca": ">=1.4.248"
   },
   "pluginApi": 1,
   "main": "src/main.mjs",
   "contributes": {
-    "panels": [
-      {
-        "id": "open",
-        "title": "OpenIDEA",
-        "icon": {
-          "path": "M9 194c-21 -37 -9 -79 13 -112 17 -28 43 -57 68 -71 28 -16 54 -16 84 -5 27 10 52 30 71 50 -23 -21 -51 -22 -76 -11 -34 15 -78 51 -113 80 -28 23 -56 43 -47 69Z M255 68c21 32 11 67 -6 98 -16 28 -38 56 -59 72 -24 19 -50 26 -77 21 -31 -5 -61 -22 -85 -43 26 16 48 11 68 2 23 -11 73 -50 114 -82 30 -23 55 -40 45 -68Z",
-          "viewBox": "0 0 265 265",
-          "mode": "fill"
-        },
-        "entry": "panel/panel.html"
-      }
-    ],
     "commands": [
       {
         "id": "openidea.openWorkspace",
         "title": "Open workspace in OpenIDEA",
+        "when": "workspace"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "openidea.openWorkspace",
+        "key": "Mod+Alt+O",
         "when": "workspace"
       }
     ],
@@ -44,7 +39,8 @@
         "text": "OpenIDEA",
         "icon": "code",
         "tooltip": "Open the focused workspace in OpenIDEA",
-        "command": "openidea.openWorkspace"
+        "command": "openidea.openWorkspace",
+        "tone": "accent"
       }
     ],
     "settings": [

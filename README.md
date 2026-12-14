@@ -6,8 +6,9 @@ An [Orca](https://github.com/stablyai/orca) plugin that opens the focused worksp
 Unofficial: the OpenIDEA authors did not make or endorse this plugin. The OpenIDEA name and logo
 belong to them and are used here only to identify the IDE the plugin opens.
 
-- **Sidebar:** click the OpenIDEA logo in the right sidebar, then **Open <workspace> in OpenIDEA**.
 - **Status bar:** click **OpenIDEA** at the bottom of the Orca window.
+- **Shortcut:** `Ctrl+Alt+O` (`Cmd+Option+O` on macOS). Change it in Settings → Shortcuts,
+  group Plugins.
 - **Command palette:** run *Open workspace in OpenIDEA*.
 
 Each workspace opens in its own OpenIDEA window by default. The plugin opens the folder and
